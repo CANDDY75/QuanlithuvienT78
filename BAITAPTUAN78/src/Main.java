@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.time.Year;
+
 
 public class Main {
     public static void main(String[] args) {
@@ -31,11 +33,26 @@ public class Main {
                     System.out.print("Tac gia : ");
                     String tacgia = sc.nextLine();
 
-                    System.out.print("Nam xuat ban :");
-                    int namxuatban = Integer.parseInt(sc.nextLine());
+                    int namxuatban;
+                    do {
+                        System.out.print("Nhap nam xuat ban: ");
+                        namxuatban = Integer.parseInt(sc.nextLine());
 
-                    System.out.print("So luong:");
-                    int soluong = Integer.parseInt(sc.nextLine());
+                        if (namxuatban <= 0 || namxuatban > Year.now().getValue()) {
+                            System.out.println("Nam xuat ban khong hop le!");
+                        }
+                    } while (namxuatban <= 0 || namxuatban > Year.now().getValue());
+
+                    int soluong;
+                    do {
+                        System.out.print("Nhap so luong: ");
+                        soluong = Integer.parseInt(sc.nextLine());
+
+                        if (soluong < 0) {
+                            System.out.println("So luong khong duoc am!");
+                        }
+                    } while (soluong < 0);
+
 
                     SACH s = new SACH(masach, tieude ,tacgia,namxuatban,soluong);
 
@@ -49,12 +66,13 @@ public class Main {
                         System.out.println("\n Danh sach rong");
                     }
                     else{
-                        System.out.println("\n Danh sach sach :");
+                        System.out.println("\n===== DANH SACH SACH =====");
                         for(SACH sach : danhsachsach){
                             sach.Xuat();
                         }
                     }
                     break;
+
                 case 3:
                     System.out.print("Nhap ma sach can tim:" );
                     String macantim = sc.nextLine();
@@ -62,7 +80,7 @@ public class Main {
                     boolean timthay = false;
 
                     for(SACH sach : danhsachsach){
-                        if(sach.masach.equals(macantim)){
+                        if(sach.getmasach().equals(macantim)){
                             System.out.println("Tim thay sach \n");
                             sach.Xuat();
                             timthay = true;
@@ -81,7 +99,7 @@ public class Main {
                     boolean daxoa = false;
 
                     for( int i = 0; i < danhsachsach.size(); i++ ){
-                        if(danhsachsach.get(i).masach.equals(macanxoa)){
+                        if(danhsachsach.get(i).getmasach().equals(macanxoa)){
                             danhsachsach.remove(i);
                             daxoa = true;
                             System.out.println("\n Xoa thanh cong");
